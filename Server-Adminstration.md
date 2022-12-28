@@ -68,7 +68,7 @@ done
 
 ```
 
-## To update expiry account
+## To update account
 ```
 for account in $(awk -F':' '{ print $1}' /etc/passwd)
 do 
