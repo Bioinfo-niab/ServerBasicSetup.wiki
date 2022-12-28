@@ -57,3 +57,24 @@ $ sudo chage -W 30 raj
 $ chage -l sandeep
 
 ```
+
+## To Print expiration date for users
+
+```
+for a in $(awk -F':' '{ print $1}' /etc/passwd)
+do 
+  echo -n "$a - "; sudo chage -l "$a" | grep 'Password expires'
+done
+
+```
+
+## To update expiry account
+```
+for account in $(awk -F':' '{ print $1}' /etc/passwd)
+do 
+  expiers_string="$(sudo chage -l "$account" | grep 'Account expires' | awk '{print $4, $5, $6}')"
+  changed_date="$(sudo chage -l "$account" | grep 'Last password change' | awk '{print $5, $6, $7}')"
+  echo "ACCOUNT: $account , EXPIRES: $expiers_string, CHANGED: $changed_date"
+done
+
+```
